@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}
+{% load theme_tweaks %}
+{% comment %}
+  Extends the next admin/base_site.html in line (djangocms-simple-admin-style's,
+  so this app must come before it in INSTALLED_APPS) and loads the theme
+  stylesheets after its CSS.
+{% endcomment %}
+{% block extrahead %}
+{{ block.super }}
+{% theme_tweaks_admin_css %}
+{% endblock extrahead %}

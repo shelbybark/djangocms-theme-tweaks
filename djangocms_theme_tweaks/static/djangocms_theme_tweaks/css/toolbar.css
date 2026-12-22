@@ -1,0 +1,69 @@
+/*
+ * django CMS toolbar, sideframe and modal buttons (front end, staff only).
+ * Added to the toolbar's own CSS by cms_toolbars.py, after palette.css, so it
+ * only loads when the toolbar is shown. Every selector is scoped to div.cms, the
+ * toolbar's own container, so public page content is never affected.
+ *
+ * The prefix "html:root body div.cms" plus doubled classes outranks the CMS
+ * state rules (hover/active/dropdown-open) without needing !important.
+ * The structure-mode switcher (top-right icon) and dropdown menu items keep
+ * their stock styling.
+ */
+
+/* Secondary buttons (Create, Preview, Cancel, …): soft fill, no outline. */
+html:root body div.cms .cms-btn:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *) {
+    background-color: var(--tt-btn-bg);
+    border: 1px solid transparent;
+    color: var(--tt-btn-fg);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+    transition: background-color .12s ease, color .12s ease;
+}
+html:root body div.cms .cms-btn:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *):is(:hover, :focus, :active, .cms-btn-active, .cms-dropdown-open *) {
+    background-color: var(--tt-btn-bg-hover);
+    border-color: transparent;
+    color: var(--tt-btn-fg);
+}
+
+/* Primary buttons (Edit, Publish, Save): accent color. */
+html:root body div.cms .cms-btn-action.cms-btn-action:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *) {
+    background-color: var(--tt-action-bg);
+    border-color: transparent;
+    color: var(--tt-action-fg);
+}
+html:root body div.cms .cms-btn-action.cms-btn-action:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *):is(:hover, :focus, :active, .cms-btn-active, .cms-dropdown-open *) {
+    background-color: var(--tt-action-bg-hover);
+    border-color: transparent;
+    color: var(--tt-action-fg);
+}
+
+/* Destructive buttons (Delete): solid red. */
+html:root body div.cms .cms-btn-caution.cms-btn-caution:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *) {
+    background-color: var(--tt-danger-bg);
+    border-color: transparent;
+    color: var(--tt-danger-fg);
+}
+html:root body div.cms .cms-btn-caution.cms-btn-caution:not(.cms-toolbar-item-cms-mode-switcher *, .cms-dropdown-menu *):is(:hover, :focus, :active, .cms-btn-active) {
+    background-color: var(--tt-danger-bg-hover);
+    border-color: transparent;
+    color: var(--tt-danger-fg);
+}
+
+/* Toolbar/modal button groups: separate pills with a small gap instead of
+   joined segments with overlapping borders. */
+html:root body div.cms :is(.cms-toolbar-item-buttons, .cms-modal-item-buttons) a {
+    border-radius: var(--dca-btn-radius);
+    margin-inline-start: 0;
+    font-size: 13px;
+}
+html:root body div.cms :is(.cms-toolbar-item-buttons, .cms-modal-item-buttons) a + a {
+    margin-inline-start: 6px;
+}
+
+/* Visible keyboard focus. */
+html:root body div.cms .cms-btn:focus-visible {
+    outline: 2px solid var(--tt-focus-ring);
+    outline-offset: 2px;
+}

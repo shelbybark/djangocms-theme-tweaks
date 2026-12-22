@@ -1,0 +1,55 @@
+/*
+ * django CMS theme palette, shared by the admin (admin.css) and the
+ * front-end toolbar (toolbar.css).
+ *
+ * 1. Tokens on :root. These are the knobs: set any of them in your own
+ *    stylesheet (listed in THEME_TWEAKS_CSS, loaded after this file) to brand a
+ *    site. Plain :root is enough there, because it loads later.
+ * 2. Overrides of the django CMS / djangocms-simple-admin-style variables.
+ *    Those are defined on :root up to :root:root:root, so html:root:root:root
+ *    wins regardless of load order.
+ */
+
+/* 1. Tokens (neutral defaults). */
+:root {
+    /* Primary buttons: Save, Edit, Publish. */
+    --tt-action-bg: light-dark(#2f6690, #5fa8d3);
+    --tt-action-bg-hover: color-mix(in oklab, var(--tt-action-bg), light-dark(#000, #fff) 22%);
+    --tt-action-fg: light-dark(#fff, #0b1620);
+
+    /* Secondary buttons: Cancel, Preview, Create. */
+    --tt-btn-bg: light-dark(#eef0f3, #2c2e34);
+    --tt-btn-bg-hover: light-dark(#e1e4e9, #383b42);
+    --tt-btn-fg: light-dark(#2a2c2e, #e3e4e7);
+
+    /* Destructive buttons: Delete. */
+    --tt-danger-bg: light-dark(#c93c3c, #d95252);
+    --tt-danger-bg-hover: light-dark(#a83131, #e46a6a);
+    --tt-danger-fg: #fff;
+
+    --tt-focus-ring: var(--tt-action-bg);
+    --tt-radius: 8px;
+
+    /* django CMS theme accent (links, highlights, toolbar logo). Plain colors:
+       the CMS derives other shades from these with relative-color syntax. */
+    --tt-theme-dark: #2f6690;
+    --tt-theme-light: #cfe3f1;
+}
+
+/* 2. CMS variable overrides. */
+html:root:root:root {
+    /* Dark mode: soft charcoal instead of pure #000, with steps that read as layers. */
+    --dca-white: light-dark(#fff, #1c1d21);
+    --dca-gray-super-lightest: light-dark(#f7f7f7, #24262b);
+    --dca-gray-lightest: light-dark(#f4f5f6, #2a2c31);
+    --dca-gray-lighter: light-dark(#dcdee1, #3d4047);
+    --dca-black: light-dark(#2a2c2e, #e3e4e7);
+    --dca-gray-darker: light-dark(#454545, #c9cbd0);
+
+    --dca-dark: var(--tt-theme-dark);
+    --dca-light: var(--tt-theme-light);
+
+    /* Buttons: no forced letter-spacing, one corner radius everywhere. */
+    --dca-default-spacing: 0;
+    --dca-btn-radius: var(--tt-radius);
+}

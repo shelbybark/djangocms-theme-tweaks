@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "djangocms-theme-tweaks"
+dynamic = ["version"]
+description = "Cleaner buttons and a softer dark mode for the django CMS admin and toolbar."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Steven Crawford" }]
+classifiers = [
+    "Framework :: Django",
+    "Framework :: Django CMS",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "Django>=5.2",
+    "django-cms>=5.0,<6",
+    "djangocms-simple-admin-style>=5.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/shelbybark/djangocms-theme-tweaks"
+
+[tool.setuptools.dynamic]
+version = { attr = "djangocms_theme_tweaks.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["djangocms_theme_tweaks*"]
+
+[tool.setuptools.package-data]
+djangocms_theme_tweaks = ["static/**/*", "templates/**/*"]

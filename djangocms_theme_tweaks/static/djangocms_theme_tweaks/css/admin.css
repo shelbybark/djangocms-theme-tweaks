@@ -1,0 +1,83 @@
+/*
+ * Admin buttons (Save, Delete, Cancel, …), layered on djangocms-simple-admin-style.
+ * Loaded by templates/admin/base_site.html after palette.css. Colors are the
+ * --tt-* tokens from palette.css; this file is never loaded on public pages.
+ */
+
+/* Primary actions (Save, Go): accent color, no outline. */
+html body .submit-row input.default,
+html body input[type="submit"].default,
+html body .button.default {
+    background: var(--tt-action-bg);
+    border-color: transparent;
+    color: var(--tt-action-fg);
+    font-weight: 600;
+    letter-spacing: 0;
+}
+html body .submit-row input.default:hover,
+html body input[type="submit"].default:hover,
+html body .button.default:hover {
+    background: var(--tt-action-bg-hover);
+    border-color: transparent;
+}
+
+/* Secondary actions: soft fill, no outline (matches the CMS toolbar). */
+html body .submit-row input[type="submit"]:not(.default),
+html body .submit-row a.closelink,
+html body form .submit-row .cancel-link,
+html body a.button:not(.default) {
+    background: var(--tt-btn-bg);
+    border-color: transparent;
+    color: var(--tt-btn-fg);
+    font-weight: 600;
+}
+html body .submit-row input[type="submit"]:not(.default):hover,
+html body .submit-row a.closelink:hover,
+html body form .submit-row .cancel-link:hover,
+html body a.button:not(.default):hover {
+    background: var(--tt-btn-bg-hover);
+    border-color: transparent;
+}
+
+/* Consistent spacing and alignment in the action bar. */
+html body .submit-row {
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+html body .submit-row input[type="submit"],
+html body .submit-row a.closelink,
+html body form .submit-row .cancel-link {
+    margin: 0;
+    line-height: 1.2;
+}
+/* Delete: solid red, parked on the far side (the row is flex row-reverse). */
+html body .submit-row a.deletelink {
+    background: var(--tt-danger-bg);
+    border-color: transparent;
+    color: var(--tt-danger-fg);
+    font-weight: 600;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+    line-height: 1.2;
+}
+
+/* Match the sentence-case labels of the neighbouring buttons. */
+html body .submit-row input.default,
+html body input[type="submit"].default,
+html body .button.default {
+    text-transform: none;
+}
+
+/* Visible keyboard focus. */
+html body .submit-row input:focus-visible,
+html body .button:focus-visible,
+html body a.button:focus-visible,
+html body input[type="submit"]:focus-visible {
+    outline: 2px solid var(--tt-focus-ring);
+    outline-offset: 2px;
+}
+
+html body .submit-row a.deletelink:hover {
+    background: var(--tt-danger-bg-hover);
+}
